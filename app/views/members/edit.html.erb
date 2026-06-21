@@ -1,0 +1,11 @@
+<%# var olan bir uyeyi duzenleme formu %>
+<% content_for :title, "Üyeyi Düzenle" %>
+
+<h1>Üyeyi Düzenle</h1>
+
+<%= render "form", member: @member %>
+
+<div class="actions">
+  <%= link_to "Görüntüle", @member, class: "btn-sm" %>
+  <%= link_to "Listeye Dön", members_path, class: "btn-sm" %>
+</div>

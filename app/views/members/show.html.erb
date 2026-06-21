@@ -1,0 +1,15 @@
+<%# tek bir uyenin detay sayfasi %>
+<p class="notice"><%= notice %></p>
+
+<h1>Üye Detayı</h1>
+
+<div>
+  <p><strong>Ad:</strong> <%= @member.name %></p>
+  <p><strong>E-posta:</strong> <%= @member.email %></p>
+</div>
+
+<div class="actions">
+  <%= link_to "Düzenle", edit_member_path(@member), class: "btn-sm" %>
+  <%= link_to "Listeye Dön", members_path, class: "btn-sm" %>
+  <%= button_to "Kaydı Sil", @member, method: :delete, class: "btn-sm btn-danger", form: { data: { turbo_confirm: "Emin misiniz?" } } %>
+</div>

@@ -1,0 +1,23 @@
+<%# tek bir kitabin detay sayfasi, odunc durumu currently_on_loan? metoduna gore hesaplanir %>
+<p class="notice"><%= notice %></p>
+
+<h1>Kitap Detayı</h1>
+
+<div>
+  <p><strong>Başlık:</strong> <%= @book.title %></p>
+  <p><strong>Yazar:</strong> <%= @book.author %></p>
+  <p>
+    <strong>Durum:</strong>
+    <% if @book.currently_on_loan? %>
+      <span class="badge badge-overdue">Ödünçte</span>
+    <% else %>
+      <span class="badge badge-returned">Müsait</span>
+    <% end %>
+  </p>
+</div>
+
+<div class="actions">
+  <%= link_to "Düzenle", edit_book_path(@book), class: "btn-sm" %>
+  <%= link_to "Listeye Dön", books_path, class: "btn-sm" %>
+  <%= button_to "Kaydı Sil", @book, method: :delete, class: "btn-sm btn-danger", form: { data: { turbo_confirm: "Emin misiniz?" } } %>
+</div>

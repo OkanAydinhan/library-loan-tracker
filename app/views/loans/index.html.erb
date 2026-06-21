@@ -1,0 +1,26 @@
+<%# tum odunc kayitlarinin listelendigi ana sayfa, her satir _loan partial'i ile render edilir %>
+<p class="notice"><%= notice %></p>
+
+<% content_for :title, "Ödünç Kayıtları" %>
+
+<h1>Ödünç Kayıtları</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Kitap</th>
+      <th>Üye</th>
+      <th>Ödünç Tarihi</th>
+      <th>Teslim Tarihi</th>
+      <th>Durum</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="loans">
+    <% @loans.each do |loan| %>
+      <%= render loan %>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Yeni Ödünç Kaydı", new_loan_path, class: "btn" %>

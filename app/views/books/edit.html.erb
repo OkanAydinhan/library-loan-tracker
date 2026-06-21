@@ -1,0 +1,11 @@
+<%# var olan bir kitabi duzenleme formu %>
+<% content_for :title, "Kitabı Düzenle" %>
+
+<h1>Kitabı Düzenle</h1>
+
+<%= render "form", book: @book %>
+
+<div class="actions">
+  <%= link_to "Görüntüle", @book, class: "btn-sm" %>
+  <%= link_to "Listeye Dön", books_path, class: "btn-sm" %>
+</div>

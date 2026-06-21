@@ -1,0 +1,33 @@
+<%# tek bir odunc kaydinin detay sayfasi, iade et butonu sadece kayit iade edilmemisse gosterilir %>
+<p class="notice"><%= notice %></p>
+
+<h1>Ödünç Kaydı Detayı</h1>
+
+<div>
+  <p><strong>Kitap:</strong> <%= @loan.book.title %> (<%= @loan.book.author %>)</p>
+  <p><strong>Üye:</strong> <%= @loan.member.name %> — <%= @loan.member.email %></p>
+  <p><strong>Ödünç Tarihi:</strong> <%= @loan.loan_date %></p>
+  <p><strong>Teslim Tarihi:</strong> <%= @loan.due_date %></p>
+  <p><strong>İade Tarihi:</strong> <%= @loan.returned_at || "Henüz iade edilmedi" %></p>
+  <p>
+    <strong>Durum:</strong>
+    <% if @loan.returned? %>
+      <span class="badge badge-returned">İade Edildi</span>
+    <% elsif @loan.overdue? %>
+      <span class="badge badge-overdue">Gecikmiş</span>
+    <% else %>
+      <span class="badge badge-active">Ödünçte</span>
+    <% end %>
+  </p>
+</div>
+
+<div class="actions">
+  <%= link_to "Düzenle", edit_loan_path(@loan), class: "btn-sm" %>
+  <%= link_to "Listeye Dön", loans_path, class: "btn-sm" %>
+
+  <% unless @loan.returned? %>
+    <%= button_to "İade Et", return_book_loan_path(@loan), method: :patch, class: "btn-sm btn-secondary" %>
+  <% end %>
+
+  <%= button_to "Kaydı Sil", @loan, method: :delete, class: "btn-sm btn-danger", form: { data: { turbo_confirm: "Emin misiniz?" } } %>
+</div>

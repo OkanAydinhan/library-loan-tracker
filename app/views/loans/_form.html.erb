@@ -1,0 +1,39 @@
+<%# odunc kaydi olusturma ve duzenleme formlarinda ortak kullanilan partial,
+    kitap ve uye secimi dropdown (collection_select) ile yapilir %>
+<%= form_with(model: loan) do |form| %>
+  <% if loan.errors.any? %>
+    <div class="error-box">
+      <h2><%= pluralize(loan.errors.count, "hata") %> bu kaydın kaydedilmesini engelledi:</h2>
+
+      <ul>
+        <% loan.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :book_id, "Kitap" %>
+    <%= form.collection_select :book_id, Book.order(:title), :id, :title, prompt: "Kitap seçin" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :member_id, "Üye" %>
+    <%= form.collection_select :member_id, Member.order(:name), :id, :name, prompt: "Üye seçin" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :loan_date, "Ödünç Tarihi" %>
+    <%= form.date_field :loan_date, value: form.object.loan_date || Date.current %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due_date, "Teslim Tarihi" %>
+    <%= form.date_field :due_date, value: form.object.due_date || Date.current + 14 %>
+  </div>
+
+  <div>
+    <%= form.submit "Kaydet", class: "btn" %>
+  </div>
+<% end %>

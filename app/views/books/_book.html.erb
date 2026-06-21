@@ -1,0 +1,16 @@
+<%# not: bu partial scaffold tarafindan otomatik olusturuldu ama artik hicbir view'dan
+    cagrilmiyor (index ve show kendi html'lerini render ediyor). sadece json.jbuilder
+    dosyasinin ayni isimli kardesi (_book.json.jbuilder) farkli ve halen kullaniliyor. %>
+<div id="<%= dom_id book %>">
+  <div>
+    <strong>Title:</strong>
+    <%= book.title %>
+  </div>
+
+  <div>
+    <strong>Author:</strong>
+    <%= book.author %>
+  </div>
+
+
+</div>

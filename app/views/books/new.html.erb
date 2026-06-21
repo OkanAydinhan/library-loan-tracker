@@ -1,0 +1,10 @@
+<%# yeni kitap olusturma formu, asil form alanlari _form partial'inda %>
+<% content_for :title, "Yeni Kitap" %>
+
+<h1>Yeni Kitap</h1>
+
+<%= render "form", book: @book %>
+
+<div class="actions">
+  <%= link_to "Listeye Dön", books_path, class: "btn-sm" %>
+</div>

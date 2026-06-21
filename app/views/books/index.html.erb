@@ -1,0 +1,39 @@
+<%# tum kitaplarin listelendigi sayfa, her satirda odunc durumu (musait/oduncte) gosterilir %>
+<p class="notice"><%= notice %></p>
+
+<% content_for :title, "Kitaplar" %>
+
+<h1>Kitaplar</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Başlık</th>
+      <th>Yazar</th>
+      <th>Durum</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="books">
+    <% @books.each do |book| %>
+      <tr id="<%= dom_id book %>">
+        <td><%= book.title %></td>
+        <td><%= book.author %></td>
+        <td>
+          <% if book.currently_on_loan? %>
+            <span class="badge badge-overdue">Ödünçte</span>
+          <% else %>
+            <span class="badge badge-returned">Müsait</span>
+          <% end %>
+        </td>
+        <td>
+          <%= link_to "Görüntüle", book, class: "btn-sm" %>
+          <%= link_to "Düzenle", edit_book_path(book), class: "btn-sm" %>
+          <%= link_to "Sil", book, class: "btn-sm btn-danger", data: { turbo_method: :delete, turbo_confirm: "Emin misiniz?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Yeni Kitap", new_book_path, class: "btn" %>

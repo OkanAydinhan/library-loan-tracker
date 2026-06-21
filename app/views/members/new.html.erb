@@ -1,0 +1,10 @@
+<%# yeni uye olusturma formu, asil form alanlari _form partial'inda %>
+<% content_for :title, "Yeni Üye" %>
+
+<h1>Yeni Üye</h1>
+
+<%= render "form", member: @member %>
+
+<div class="actions">
+  <%= link_to "Listeye Dön", members_path, class: "btn-sm" %>
+</div>

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  book: one
+  member: one
+  loan_date: 2026-06-21
+  due_date: 2026-06-21
+  returned_at: 2026-06-21 02:29:20
+
+two:
+  book: two
+  member: two
+  loan_date: 2026-06-21
+  due_date: 2026-06-21
+  returned_at: 2026-06-21 02:29:20

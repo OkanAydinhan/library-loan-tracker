@@ -1,0 +1,31 @@
+<%# tum uyelerin listelendigi sayfa %>
+<p class="notice"><%= notice %></p>
+
+<% content_for :title, "Üyeler" %>
+
+<h1>Üyeler</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Ad</th>
+      <th>E-posta</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="members">
+    <% @members.each do |member| %>
+      <tr id="<%= dom_id member %>">
+        <td><%= member.name %></td>
+        <td><%= member.email %></td>
+        <td>
+          <%= link_to "Görüntüle", member, class: "btn-sm" %>
+          <%= link_to "Düzenle", edit_member_path(member), class: "btn-sm" %>
+          <%= link_to "Sil", member, class: "btn-sm btn-danger", data: { turbo_method: :delete, turbo_confirm: "Emin misiniz?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Yeni Üye", new_member_path, class: "btn" %>

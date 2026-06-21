@@ -1,0 +1,11 @@
+<%# var olan bir odunc kaydini duzenleme formu %>
+<% content_for :title, "Ödünç Kaydını Düzenle" %>
+
+<h1>Ödünç Kaydını Düzenle</h1>
+
+<%= render "form", loan: @loan %>
+
+<div class="actions">
+  <%= link_to "Görüntüle", @loan, class: "btn-sm" %>
+  <%= link_to "Listeye Dön", loans_path, class: "btn-sm" %>
+</div>

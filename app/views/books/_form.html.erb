@@ -1,0 +1,28 @@
+<%# kitap olusturma ve duzenleme formlarinda ortak kullanilan partial %>
+<%= form_with(model: book) do |form| %>
+  <% if book.errors.any? %>
+    <div class="error-box">
+      <h2><%= pluralize(book.errors.count, "hata") %> bu kaydın kaydedilmesini engelledi:</h2>
+
+      <ul>
+        <% book.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, "Başlık" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= form.label :author, "Yazar" %>
+    <%= form.text_field :author %>
+  </div>
+
+  <div>
+    <%= form.submit "Kaydet", class: "btn" %>
+  </div>
+<% end %>

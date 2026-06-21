@@ -1,0 +1,10 @@
+<%# yeni odunc kaydi olusturma formu, kitap zaten oduncteyse Loan modelindeki validasyon devreye girer %>
+<% content_for :title, "Yeni Ödünç Kaydı" %>
+
+<h1>Yeni Ödünç Kaydı</h1>
+
+<%= render "form", loan: @loan %>
+
+<div class="actions">
+  <%= link_to "Listeye Dön", loans_path, class: "btn-sm" %>
+</div>

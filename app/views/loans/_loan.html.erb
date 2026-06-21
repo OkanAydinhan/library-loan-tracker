@@ -1,0 +1,25 @@
+<%# tek bir odunc kaydinin tablo satiri - durum (iade/gecikmis/oduncte) loan modelindeki
+    returned? ve overdue? metodlarina gore hesaplanir, iade et butonu sadece iade
+    edilmemis kayitlarda gosterilir %>
+<tr id="<%= dom_id loan %>">
+  <td><%= loan.book.title %></td>
+  <td><%= loan.member.name %></td>
+  <td><%= loan.loan_date %></td>
+  <td><%= loan.due_date %></td>
+  <td>
+    <% if loan.returned? %>
+      <span class="badge badge-returned">İade Edildi</span>
+    <% elsif loan.overdue? %>
+      <span class="badge badge-overdue">Gecikmiş</span>
+    <% else %>
+      <span class="badge badge-active">Ödünçte</span>
+    <% end %>
+  </td>
+  <td>
+    <%= link_to "Görüntüle", loan, class: "btn-sm" %>
+    <% unless loan.returned? %>
+      <%= button_to "İade Et", return_book_loan_path(loan), method: :patch, class: "btn-sm btn-secondary" %>
+    <% end %>
+    <%= link_to "Sil", loan, class: "btn-sm btn-danger", data: { turbo_method: :delete, turbo_confirm: "Emin misiniz?" } %>
+  </td>
+</tr>
